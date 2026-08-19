@@ -1,63 +1,1033 @@
 <!doctype html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Posture Coach</title>
-  <link rel="stylesheet" href="./css/styles.css">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#0d0f14"
+  >
+
+  <meta
+    name="description"
+    content="A private browser-based webcam posture coach."
+  >
+
+  <title>
+    Posture Coach
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="./css/styles.css"
+  >
 </head>
+
 <body>
-  <main class="app">
-    <section id="home-screen" class="screen active">
-      <div class="card">
-        <p class="eyebrow">POSTURE COACH</p>
-        <h1>Catch a slouch before it sticks.</h1>
-        <p class="subtitle">
-          Set your comfortable upright posture once. Keep the camera running and
-          the app will eventually warn you when you drift too far from it.
+
+  <main
+    id="app"
+    class="app"
+  >
+
+    <section
+      id="home-screen"
+      class="screen screen-home active"
+      aria-labelledby="home-title"
+    >
+
+      <div class="home-shell">
+
+        <div class="brand">
+
+          <div
+            class="brand-mark"
+            aria-hidden="true"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <span>
+            Posture Coach
+          </span>
+
+        </div>
+
+        <div class="hero-grid">
+
+          <div class="hero-copy">
+
+            <p class="eyebrow">
+              REAL-TIME POSTURE REMINDER
+            </p>
+
+            <h1 id="home-title">
+              Set your posture.<br>
+              Keep it.
+            </h1>
+
+            <p class="hero-text">
+              Use your webcam to record the head position you want to maintain.
+              The app tracks the overall level and position of your head relative
+              to your shoulders while still allowing you to look left or right normally.
+            </p>
+
+            <div class="hero-actions">
+
+              <button
+                id="set-posture-button"
+                class="button button-primary button-large"
+              >
+
+                <span>
+                  Set Posture
+                </span>
+
+                <span
+                  class="button-arrow"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+
+              </button>
+
+            </div>
+
+            <p class="privacy-note">
+              Camera frames are processed in your browser.
+              This app does not contain code that uploads
+              or saves your video.
+            </p>
+
+          </div>
+
+          <div
+            class="hero-panel"
+            aria-hidden="true"
+          >
+
+            <div class="demo-frame">
+
+              <div class="demo-pill">
+
+                <span
+                  class="dot dot-good"
+                ></span>
+
+                Good posture
+
+              </div>
+
+              <div class="demo-person">
+
+                <div
+                  class="demo-head"
+                ></div>
+
+                <div
+                  class="demo-neck"
+                ></div>
+
+                <div
+                  class="demo-shoulders"
+                ></div>
+
+                <div
+                  class="demo-torso"
+                ></div>
+
+              </div>
+
+              <div class="demo-score">
+
+                <span>
+                  POSTURE SCORE
+                </span>
+
+                <strong>
+                  92
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="feature-row">
+
+          <div class="feature">
+
+            <span class="feature-number">
+              01
+            </span>
+
+            <div>
+
+              <strong>
+                Calibrate
+              </strong>
+
+              <p>
+                Hold your preferred upright
+                head position for a few seconds.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="feature">
+
+            <span class="feature-number">
+              02
+            </span>
+
+            <div>
+
+              <strong>
+                Track
+              </strong>
+
+              <p>
+                MediaPipe follows the center
+                and height of your head without
+                recording a video file.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="feature">
+
+            <span class="feature-number">
+              03
+            </span>
+
+            <div>
+
+              <strong>
+                Correct
+              </strong>
+
+              <p>
+                A beep warns you if your head
+                stays too low or too far forward.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <section
+          id="last-session-card"
+          class="last-session-card hidden"
+          aria-label="Last session"
+        >
+
+          <div>
+
+            <p class="eyebrow">
+              LAST SESSION
+            </p>
+
+            <strong
+              id="last-session-date"
+            >
+              —
+            </strong>
+
+          </div>
+
+          <div class="last-stat">
+
+            <span>
+              Good posture
+            </span>
+
+            <strong
+              id="last-good-percent"
+            >
+              —
+            </strong>
+
+          </div>
+
+          <div class="last-stat">
+
+            <span>
+              Warnings
+            </span>
+
+            <strong
+              id="last-warning-count"
+            >
+              —
+            </strong>
+
+          </div>
+
+          <div class="last-stat">
+
+            <span>
+              Duration
+            </span>
+
+            <strong
+              id="last-duration"
+            >
+              —
+            </strong>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </section>
+
+
+    <section
+      id="session-screen"
+      class="screen screen-session"
+      aria-labelledby="status-title"
+    >
+
+      <header class="session-header">
+
+        <div class="brand brand-small">
+
+          <div
+            class="brand-mark"
+            aria-hidden="true"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <span>
+            Posture Coach
+          </span>
+
+        </div>
+
+        <div class="header-center">
+
+          <span
+            id="tracking-header-pill"
+            class="header-pill neutral"
+          >
+
+            <span class="dot"></span>
+
+            <span
+              id="tracking-header-text"
+            >
+              Starting
+            </span>
+
+          </span>
+
+        </div>
+
+        <div
+          id="session-time"
+          class="session-time"
+        >
+          00:00
+        </div>
+
+      </header>
+
+      <div class="session-layout">
+
+        <section
+          class="camera-panel"
+          aria-label="Camera"
+        >
+
+          <div
+            id="camera-stage"
+            class="camera-stage"
+          >
+
+            <video
+              id="camera"
+              autoplay
+              playsinline
+              muted
+            ></video>
+
+            <canvas
+              id="pose-canvas"
+            ></canvas>
+
+            <div class="camera-topbar">
+
+              <span
+                id="camera-tracking-pill"
+                class="camera-pill"
+              >
+
+                <span class="dot"></span>
+
+                <span
+                  id="camera-tracking-text"
+                >
+                  Loading tracker
+                </span>
+
+              </span>
+
+              <span
+                class="camera-pill subtle"
+              >
+                LOCAL PROCESSING
+              </span>
+
+            </div>
+
+            <div
+              id="calibration-overlay"
+              class="calibration-overlay visible"
+            >
+
+              <div class="calibration-card">
+
+                <p
+                  id="calibration-kicker"
+                  class="eyebrow"
+                >
+                  GET READY
+                </p>
+
+                <div
+                  id="countdown"
+                  class="countdown"
+                >
+                  •
+                </div>
+
+                <h2
+                  id="calibration-title"
+                >
+                  Opening camera
+                </h2>
+
+                <p
+                  id="calibration-message"
+                >
+                  Keep your head and both shoulders visible.
+                </p>
+
+                <div
+                  id="calibration-progress-wrap"
+                  class="progress-wrap hidden"
+                >
+
+                  <div class="progress-track">
+
+                    <div
+                      id="calibration-progress"
+                      class="progress-fill"
+                    ></div>
+
+                  </div>
+
+                  <span
+                    id="calibration-progress-label"
+                  >
+                    Recording 0%
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div
+              id="posture-flash"
+              class="posture-flash"
+              aria-hidden="true"
+            ></div>
+
+          </div>
+
+          <div class="camera-footer">
+
+            <span>
+              For best results place the camera near eye level.
+              Keep your head and both shoulders visible.
+              After calibration you can look left or right normally.
+            </span>
+
+            <button
+              id="fullscreen-button"
+              class="text-button"
+              type="button"
+            >
+              Fullscreen camera
+            </button>
+
+          </div>
+
+        </section>
+
+        <aside class="coach-panel">
+
+          <section class="score-card">
+
+            <div
+              class="score-ring"
+              id="score-ring"
+            >
+
+              <div class="score-ring-inner">
+
+                <span class="score-label">
+                  SCORE
+                </span>
+
+                <strong
+                  id="posture-score"
+                >
+                  —
+                </strong>
+
+              </div>
+
+            </div>
+
+            <div class="status-copy">
+
+              <p class="eyebrow">
+                LIVE STATUS
+              </p>
+
+              <h2
+                id="status-title"
+              >
+                Preparing
+              </h2>
+
+              <p
+                id="status-message"
+              >
+                The camera and pose model
+                are starting.
+              </p>
+
+            </div>
+
+          </section>
+
+          <section class="metrics-card">
+
+            <div class="section-heading">
+
+              <div>
+
+                <p class="eyebrow">
+                  POSTURE SIGNALS
+                </p>
+
+                <h3>
+                  Compared with baseline
+                </h3>
+
+              </div>
+
+              <button
+                id="details-toggle"
+                class="icon-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="developer-details"
+              >
+                +
+              </button>
+
+            </div>
+
+            <div class="metric-list">
+
+              <div class="metric-row">
+
+                <div class="metric-heading">
+
+                  <span>
+                    Head level
+                  </span>
+
+                  <span
+                    id="metric-head-label"
+                  >
+                    —
+                  </span>
+
+                </div>
+
+                <div class="metric-track">
+
+                  <div
+                    id="metric-head-bar"
+                    class="metric-fill"
+                  ></div>
+
+                </div>
+
+              </div>
+
+              <div class="metric-row">
+
+                <div class="metric-heading">
+
+                  <span>
+                    Head position
+                  </span>
+
+                  <span
+                    id="metric-forward-label"
+                  >
+                    —
+                  </span>
+
+                </div>
+
+                <div class="metric-track">
+
+                  <div
+                    id="metric-forward-bar"
+                    class="metric-fill"
+                  ></div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div
+              id="developer-details"
+              class="developer-details hidden"
+            >
+
+              <div>
+
+                <span>
+                  Head drop Δ
+                </span>
+
+                <strong
+                  id="debug-head-height"
+                >
+                  —
+                </strong>
+
+              </div>
+
+              <div>
+
+                <span>
+                  Forward position Δ
+                </span>
+
+                <strong
+                  id="debug-head-forward"
+                >
+                  —
+                </strong>
+
+              </div>
+
+              <div>
+
+                <span>
+                  Head turn
+                </span>
+
+                <strong
+                  id="debug-head-turn"
+                >
+                  —
+                </strong>
+
+              </div>
+
+              <div>
+
+                <span>
+                  Tracking quality
+                </span>
+
+                <strong
+                  id="debug-quality"
+                >
+                  —
+                </strong>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <section class="settings-card">
+
+            <div
+              class="section-heading compact"
+            >
+
+              <div>
+
+                <p class="eyebrow">
+                  SETTINGS
+                </p>
+
+                <h3>
+                  Detection behavior
+                </h3>
+
+              </div>
+
+            </div>
+
+            <label class="range-setting">
+
+              <div class="setting-label">
+
+                <span>
+                  Sensitivity
+                </span>
+
+                <strong
+                  id="sensitivity-value"
+                >
+                  Strict
+                </strong>
+
+              </div>
+
+              <input
+                id="sensitivity-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="80"
+                step="1"
+              >
+
+              <div class="range-labels">
+
+                <span>
+                  Relaxed
+                </span>
+
+                <span>
+                  Strict
+                </span>
+
+              </div>
+
+            </label>
+
+            <label class="range-setting">
+
+              <div class="setting-label">
+
+                <span>
+                  Warning delay
+                </span>
+
+                <strong
+                  id="delay-value"
+                >
+                  2.5 sec
+                </strong>
+
+              </div>
+
+              <input
+                id="delay-slider"
+                type="range"
+                min="1"
+                max="6"
+                value="2.5"
+                step="0.5"
+              >
+
+              <div class="range-labels">
+
+                <span>
+                  Faster
+                </span>
+
+                <span>
+                  More forgiving
+                </span>
+
+              </div>
+
+            </label>
+
+            <label class="toggle-setting">
+
+              <div>
+
+                <span>
+                  Warning sound
+                </span>
+
+                <small>
+                  Beep after sustained
+                  bad posture
+                </small>
+
+              </div>
+
+              <input
+                id="sound-toggle"
+                class="toggle-input"
+                type="checkbox"
+                checked
+              >
+
+              <span
+                class="toggle-ui"
+                aria-hidden="true"
+              ></span>
+
+            </label>
+
+            <label class="toggle-setting">
+
+              <div>
+
+                <span>
+                  Show skeleton
+                </span>
+
+                <small>
+                  Display MediaPipe
+                  landmarks
+                </small>
+
+              </div>
+
+              <input
+                id="skeleton-toggle"
+                class="toggle-input"
+                type="checkbox"
+                checked
+              >
+
+              <span
+                class="toggle-ui"
+                aria-hidden="true"
+              ></span>
+
+            </label>
+
+          </section>
+
+          <section class="session-stats">
+
+            <div>
+
+              <span>
+                Good posture
+              </span>
+
+              <strong
+                id="good-percent"
+              >
+                —
+              </strong>
+
+            </div>
+
+            <div>
+
+              <span>
+                Warnings
+              </span>
+
+              <strong
+                id="warning-count"
+              >
+                0
+              </strong>
+
+            </div>
+
+          </section>
+
+          <div class="session-actions">
+
+            <button
+              id="recalibrate-button"
+              class="button button-secondary"
+              type="button"
+              disabled
+            >
+              Recalibrate
+            </button>
+
+            <button
+              id="end-session-button"
+              class="button button-ghost"
+              type="button"
+            >
+              End session
+            </button>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+
+    <section
+      id="summary-screen"
+      class="screen screen-summary"
+      aria-labelledby="summary-title"
+    >
+
+      <div class="summary-shell">
+
+        <p class="eyebrow">
+          SESSION COMPLETE
         </p>
-        <button id="set-posture-button" class="primary-button">Set Posture</button>
-      </div>
-    </section>
 
-    <section id="camera-screen" class="screen">
-      <div class="camera-layout">
-        <div class="camera-card">
-          <video id="camera" autoplay playsinline muted></video>
-          <div id="camera-overlay" class="camera-overlay">
-            <div id="countdown" class="countdown"></div>
+        <h1
+          id="summary-title"
+        >
+          Posture recap
+        </h1>
+
+        <p class="summary-subtitle">
+          A quick look at how consistently
+          you kept your head near its
+          calibrated level and position.
+        </p>
+
+        <div class="summary-grid">
+
+          <div
+            class="summary-stat summary-stat-primary"
+          >
+
+            <span>
+              Good posture
+            </span>
+
+            <strong
+              id="summary-good-percent"
+            >
+              —
+            </strong>
+
           </div>
+
+          <div class="summary-stat">
+
+            <span>
+              Session time
+            </span>
+
+            <strong
+              id="summary-duration"
+            >
+              —
+            </strong>
+
+          </div>
+
+          <div class="summary-stat">
+
+            <span>
+              Warnings
+            </span>
+
+            <strong
+              id="summary-warnings"
+            >
+              —
+            </strong>
+
+          </div>
+
+          <div class="summary-stat">
+
+            <span>
+              Posture events
+            </span>
+
+            <strong
+              id="summary-slouch-events"
+            >
+              —
+            </strong>
+
+          </div>
+
         </div>
 
-        <div class="status-card">
-          <p class="eyebrow">STATUS</p>
-          <h2 id="status-title">Opening camera…</h2>
-          <p id="status-message">
-            Allow camera access and sit where your upper body is clearly visible.
-          </p>
+        <div class="summary-actions">
 
-          <div id="status-indicator" class="indicator neutral">
-            <span class="indicator-dot"></span>
-            <span id="indicator-text">Waiting</span>
-          </div>
-
-          <div class="button-row">
-            <button id="reset-button" class="secondary-button" disabled>
-              Record Again
-            </button>
-            <button id="home-button" class="secondary-button">
-              Home
-            </button>
-          </div>
-
-          <button id="test-beep-button" class="text-button" disabled>
-            Test warning beep
+          <button
+            id="new-session-button"
+            class="button button-primary"
+          >
+            New session
           </button>
+
+          <button
+            id="summary-home-button"
+            class="button button-secondary"
+          >
+            Home
+          </button>
+
         </div>
+
+        <p class="summary-note">
+          This is a posture reminder and
+          not a medical diagnostic tool.
+          Recalibrate whenever you move
+          your chair or camera significantly.
+        </p>
+
       </div>
+
     </section>
+
   </main>
 
-  <script type="module" src="./js/app.js"></script>
+  <script
+    type="module"
+    src="./js/app.js"
+  ></script>
+
 </body>
 </html>

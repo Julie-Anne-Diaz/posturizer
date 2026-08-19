@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posture Coach</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <section id="home-screen" class="screen active">
+      <div class="card">
+        <p class="eyebrow">POSTURE COACH</p>
+        <h1>Catch a slouch before it sticks.</h1>
+        <p class="subtitle">
+          Set your comfortable upright posture once. Keep the camera running and
+          the app will eventually warn you when you drift too far from it.
+        </p>
+        <button id="set-posture-button" class="primary-button">Set Posture</button>
+      </div>
+    </section>
+
+    <section id="camera-screen" class="screen">
+      <div class="camera-layout">
+        <div class="camera-card">
+          <video id="camera" autoplay playsinline muted></video>
+          <div id="camera-overlay" class="camera-overlay">
+            <div id="countdown" class="countdown"></div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <p class="eyebrow">STATUS</p>
+          <h2 id="status-title">Opening camera…</h2>
+          <p id="status-message">
+            Allow camera access and sit where your upper body is clearly visible.
+          </p>
+
+          <div id="status-indicator" class="indicator neutral">
+            <span class="indicator-dot"></span>
+            <span id="indicator-text">Waiting</span>
+          </div>
+
+          <div class="button-row">
+            <button id="reset-button" class="secondary-button" disabled>
+              Record Again
+            </button>
+            <button id="home-button" class="secondary-button">
+              Home
+            </button>
+          </div>
+
+          <button id="test-beep-button" class="text-button" disabled>
+            Test warning beep
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
